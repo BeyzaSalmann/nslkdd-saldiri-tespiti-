@@ -1,0 +1,32 @@
+{
+  "egitim": {
+    "normal": 53874,
+    "dos": 36822,
+    "probe": 9267,
+    "r2l": 769,
+    "u2r": 46
+  },
+  "dogrulama": {
+    "normal": 13469,
+    "dos": 9105,
+    "probe": 2389,
+    "r2l": 226,
+    "u2r": 6
+  },
+  "KDDTest+": {
+    "normal": 9711,
+    "dos": 5741,
+    "yeni": 3750,
+    "r2l": 2199,
+    "probe": 1106,
+    "u2r": 37
+  },
+  "KDDTest-21": {
+    "yeni": 3740,
+    "dos": 2625,
+    "r2l": 2199,
+    "normal": 2152,
+    "probe": 1097,
+    "u2r": 37
+  }
+}
