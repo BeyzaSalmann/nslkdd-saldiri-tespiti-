@@ -31,18 +31,19 @@ fig.savefig(f'{F}/sekil_metrik_karsilastirma.png'); plt.close(fig)
 # Şekil: confusion matrix (tohum 42, KDDTest+)
 cms = json.load(open(f'{R}/confusion_matrix_tohum42.json'))
 for k in ['KDDTest+', 'KDDTest-21']:
-    fig, axes = plt.subplots(1, 5, figsize=(15, 3.2)); fig.subplots_adjust(wspace=0.08)
+    fig, axs = plt.subplots(2, 3, figsize=(10.5, 7)); fig.subplots_adjust(wspace=0.12, hspace=0.45)
+    axes = axs.ravel(); axes[5].axis('off')
     for ax, m in zip(axes, M):
         cm = np.array(cms[f'{m}|{k}']); n = cm / cm.sum(axis=1, keepdims=True)
         ax.imshow(n, cmap='Blues', vmin=0, vmax=1)
         for i in range(2):
             for j in range(2):
                 ax.text(j, i, f'{cm[i, j]:,}'.replace(',', '.') + f'\n(%{tr(100 * n[i, j], 1)})', ha='center', va='center',
-                        color='white' if n[i, j] > 0.6 else TXT, fontsize=9)
-        ax.set_xticks([0, 1], ['Normal', 'Saldırı']); ax.set_yticks([0, 1], ['Normal', 'Saldırı'] if m == 'LR' else ['', ''])
+                        color='white' if n[i, j] > 0.6 else TXT, fontsize=11)
+        ax.set_xticks([0, 1], ['Normal', 'Saldırı']); ax.set_yticks([0, 1], ['Normal', 'Saldırı'] if m in ('LR', 'XGB') else ['', ''])
         ax.set_title(AD[m], color=TXT); ax.set_xlabel('Tahmin')
         for s in ax.spines.values(): s.set_visible(False)
-    axes[0].set_ylabel('Gerçek')
+    axes[0].set_ylabel('Gerçek'); axes[3].set_ylabel('Gerçek')
     fig.savefig(f'{F}/sekil_confusion_{k.replace("+", "plus").replace("-", "")}.png'); plt.close(fig)
 
 # Şekil: ROC eğrileri
