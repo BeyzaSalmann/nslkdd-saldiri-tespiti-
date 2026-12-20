@@ -14,6 +14,7 @@ pip install -r requirements.txt
 cd nslkdd_kod
 python nslkdd_deney.py ../data results          # 5 model, ızgara araması, 5 tohum
 python nslkdd_iyilestirme.py ../data results    # karar eşiği ve sınıf ağırlığı denemeleri
+python nslkdd_istatistik.py results             # XGBoost ile diğer modeller arasında eşleştirilmiş t-testi
 python nslkdd_sekiller.py results figures       # makale şekilleri
 python nslkdd_akis.py figures                   # iş akışı şeması
 ```
@@ -21,6 +22,7 @@ python nslkdd_akis.py figures                   # iş akışı şeması
 ## İçerik (`nslkdd_kod/`)
 - `nslkdd_deney.py`: ön işleme, hiperparametre araması, 5 tohumla eğitim ve test
 - `nslkdd_iyilestirme.py`: XGBoost ve MLP için eşik ayarı ve sınıf ağırlığı denemeleri (seçimler yalnızca doğrulama kümesiyle)
+- `nslkdd_istatistik.py`: 5 tohum üzerinde eşleştirilmiş t-testi (XGBoost ile diğer modeller)
 - `nslkdd_sekiller.py`, `nslkdd_akis.py`: şekil üretimi
 - `results/`: makaledeki tüm sayıların kaynağı olan ham çıktılar
 - `figures/`: makale şekilleri
